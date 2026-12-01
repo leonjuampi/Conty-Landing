@@ -142,7 +142,7 @@ Nos vemos mañana.`,signature:"— Juampi"}]},Fv={numero:2,titulo:"Nuestra prime
 
 Vos: con fiebre, amígdalas inflamadas al palo, cara de "quiero que pase pronto" y espíritu navideño colgando de un hilo. Yo: tratando de entender si te traía paracetamol o te cantaba un villancico.
 
-Era nuestra primera Nochebuena y vos estabas re enferma. Y aún así, ni ahí se te caía la sonrisa. Esa foto la guardo porque me acuerdo de haberte mirado esa noche y haber pensado "con esta mujer me quedo para siempre".
+Era nuestra primera Navidad y vos estabas re enferma. Y aún así, ni ahí se te caía la sonrisa. Esa foto la guardo porque me acuerdo de haberte mirado y haber pensado "con esta mujer me quedo para siempre".
 
 Spoiler de lo que viene: las próximas Navidades van a ser todavía mejores. Sin amigdalitis, sin fiebre, con sidra fría, con pan dulce, y con vos riéndote de la Tuty-paciente-terminal de esa primera foto.
 
