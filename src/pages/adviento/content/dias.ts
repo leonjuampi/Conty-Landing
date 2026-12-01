@@ -83,10 +83,38 @@ Nos vemos mañana.`,
   ],
 };
 
+const dia2: Day = {
+  numero: 2,
+  titulo: "Nuestra primera Navidad",
+  blocks: [
+    {
+      type: "foto",
+      src: "/adviento/assets/dia-02/primera-navidad.jpg",
+      alt: "Tuty y Juampi en su primera Navidad juntos, 2014",
+      caption: "Navidad 2014 · nuestra primera juntos",
+    },
+    {
+      type: "nota",
+      title: "Nuestra primera Navidad 🎄🤒",
+      body: `Mirá esta foto. Mirala bien. Esa es nuestra primera Navidad juntos.
+
+Vos: con fiebre, amígdalas inflamadas al palo, cara de "quiero que pase pronto" y espíritu navideño colgando de un hilo. Yo: tratando de entender si te traía paracetamol o te cantaba un villancico.
+
+Era nuestra primera Nochebuena y vos estabas re enferma. Y aún así, ni ahí se te caía la sonrisa. Esa foto la guardo porque me acuerdo de haberte mirado esa noche y haber pensado "con esta mujer me quedo para siempre".
+
+Spoiler de lo que viene: las próximas Navidades van a ser todavía mejores. Sin amigdalitis, sin fiebre, con sidra fría, con pan dulce, y con vos riéndote de la Tuty-paciente-terminal de esa primera foto.
+
+Te amo, enferma y sana. En diciembre y en todos los meses.`,
+      signature: "— Juampi",
+    },
+  ],
+};
+
 export const DIAS: Day[] = [
   dia1,
-  ...Array.from({ length: 24 }, (_, i) => ({
-    numero: i + 2,
+  dia2,
+  ...Array.from({ length: 23 }, (_, i) => ({
+    numero: i + 3,
     blocks: [{ type: "placeholder" as const }],
   })),
 ];
