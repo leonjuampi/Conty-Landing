@@ -5,7 +5,7 @@ import Lights from "./components/Lights";
 import Door from "./components/Door";
 import DayModal from "./components/DayModal";
 import EscenaNavidad from "./components/EscenaNavidad";
-import { DIAS, obtenerDia, type Day } from "./content/dias";
+import { DIA_DEMO, DIAS, obtenerDia, type Day } from "./content/dias";
 import {
   cargarAbiertos,
   diaDisponible,
@@ -26,15 +26,40 @@ function variantePara(numero: number): "bordo" | "verde" | "dorado" {
   return numero % 2 === 0 ? "verde" : "bordo";
 }
 
+function leerParams(): { diaDirecto: number | null; demo: boolean; dev: boolean } {
+  if (typeof window === "undefined")
+    return { diaDirecto: null, demo: false, dev: false };
+  const p = new URLSearchParams(window.location.search);
+  const dia = p.get("dia");
+  return {
+    diaDirecto: dia ? parseInt(dia, 10) : null,
+    demo: p.get("demo") === "1",
+    dev: p.get("dev") === "1" || p.get("preview") === "1",
+  };
+}
+
 export default function AdvientoPage() {
   const [abiertos, setAbiertos] = useState<Set<number>>(() => new Set());
   const [diaActivo, setDiaActivo] = useState<Day | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [ahora, setAhora] = useState<Date>(() => new Date());
+  const [params] = useState(() => leerParams());
+  const [bypass, setBypass] = useState(() => params.dev);
 
   useEffect(() => {
     setAbiertos(cargarAbiertos());
   }, []);
+
+  useEffect(() => {
+    if (params.demo) {
+      setDiaActivo(DIA_DEMO);
+      return;
+    }
+    if (params.diaDirecto !== null) {
+      const d = obtenerDia(params.diaDirecto);
+      if (d) setDiaActivo(d);
+    }
+  }, [params]);
 
   useEffect(() => {
     const id = setInterval(() => setAhora(new Date()), 60_000);
@@ -54,7 +79,7 @@ export default function AdvientoPage() {
   const puertas = useMemo(
     () =>
       DIAS.map((d) => {
-        const disponible = diaDisponible(d.numero, ahora);
+        const disponible = diaDisponible(d.numero, ahora, bypass);
         const yaAbierto = abiertos.has(d.numero);
         const estado = !disponible
           ? ("bloqueado" as const)
@@ -63,7 +88,7 @@ export default function AdvientoPage() {
           : ("disponible" as const);
         return { numero: d.numero, estado, variant: variantePara(d.numero) };
       }),
-    [abiertos, ahora]
+    [abiertos, ahora, bypass]
   );
 
   const abrirDia = (numero: number) => {
@@ -130,6 +155,28 @@ export default function AdvientoPage() {
       )}
 
       {toast && <div className="adv-toast">{toast}</div>}
+
+      {(import.meta.env.DEV || params.dev) && (
+        <div className="adv-preview-panel" aria-label="Panel de preview">
+          <span className="adv-preview-badge">
+            {bypass ? "🔓 Modo preview" : "🔒 Modo normal"}
+          </span>
+          <button
+            type="button"
+            className="adv-preview-btn"
+            onClick={() => setBypass((v) => !v)}
+          >
+            {bypass ? "Volver al gating por fecha" : "Desbloquear todos los días"}
+          </button>
+          <button
+            type="button"
+            className="adv-preview-btn"
+            onClick={() => setDiaActivo(DIA_DEMO)}
+          >
+            Ver día DEMO (todos los bloques)
+          </button>
+        </div>
+      )}
     </div>
   );
 }

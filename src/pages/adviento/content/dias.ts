@@ -94,3 +94,59 @@ export const DIAS: Day[] = [
 export function obtenerDia(numero: number): Day | undefined {
   return DIAS.find((d) => d.numero === numero);
 }
+
+export const DIA_DEMO: Day = {
+  numero: 0,
+  titulo: "Demo · un ejemplo de cada bloque",
+  blocks: [
+    {
+      type: "nota",
+      title: "Bloque: Nota",
+      body: `Esto es una nota. Sirve para cartas, dedicatorias, textos largos.
+
+Soporta saltos de línea y usa una tipografía manuscrita.`,
+      signature: "— Demo",
+    },
+    {
+      type: "foto",
+      src: "https://picsum.photos/seed/adviento-foto/600/600",
+      caption: "Bloque: Foto (estilo polaroid)",
+    },
+    {
+      type: "galeria",
+      fotos: [
+        { src: "https://picsum.photos/seed/adv-g1/500/500", caption: "Galería · 1" },
+        { src: "https://picsum.photos/seed/adv-g2/500/500", caption: "Galería · 2" },
+        { src: "https://picsum.photos/seed/adv-g3/500/500", caption: "Galería · 3" },
+      ],
+    },
+    {
+      type: "video",
+      youtubeId: "9gP2OcqVvjQ",
+      caption: "Bloque: Video (YouTube embed)",
+    },
+    {
+      type: "audio",
+      src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+      title: "Bloque: Audio",
+      description: "Para notas de voz tuyas, grabaciones, lo que quieras.",
+    },
+    {
+      type: "cancion",
+      spotifyId: "2FRnf9qhLbvw8fu4IBXx78",
+      nota: "Bloque: Canción (embed de Spotify).",
+    },
+    {
+      type: "voucher",
+      titulo: "Cena sorpresa",
+      descripcion: "Canjeable por una cena romántica elegida por mí, cuando vos quieras.",
+      icono: "🍷",
+      codigo: "AMOR-001",
+    },
+    {
+      type: "rasca",
+      mensaje: "¡Sorpresa! Te amo infinito ✨",
+      hint: "Rascá con el dedo para descubrir",
+    },
+  ],
+};

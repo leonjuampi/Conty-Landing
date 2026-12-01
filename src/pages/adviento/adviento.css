@@ -1119,3 +1119,50 @@
   font-size: 0.85rem;
   cursor: pointer;
 }
+
+/* ======== Panel de preview (dev) ======== */
+.adv-preview-panel {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  z-index: 99;
+  background: rgba(10, 20, 40, 0.9);
+  border: 1px solid var(--adv-dorado);
+  color: var(--adv-crema);
+  padding: 10px 12px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: "Quicksand", sans-serif;
+  font-size: 0.78rem;
+  max-width: 220px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5);
+  opacity: 0.85;
+}
+
+.adv-preview-panel:hover {
+  opacity: 1;
+}
+
+.adv-preview-badge {
+  font-weight: 700;
+  color: var(--adv-dorado-claro);
+  letter-spacing: 0.5px;
+}
+
+.adv-preview-btn {
+  background: var(--adv-bordo);
+  color: var(--adv-crema);
+  border: none;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-family: inherit;
+  text-align: left;
+}
+
+.adv-preview-btn:hover {
+  background: var(--adv-bordo-claro);
+}

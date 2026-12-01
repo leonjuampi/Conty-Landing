@@ -8,7 +8,12 @@ export function fechaDeDia(dia: number): Date {
   return d;
 }
 
-export function diaDisponible(dia: number, ahora: Date = new Date()): boolean {
+export function diaDisponible(
+  dia: number,
+  ahora: Date = new Date(),
+  forzarTodo = false
+): boolean {
+  if (forzarTodo) return true;
   return ahora.getTime() >= fechaDeDia(dia).getTime();
 }
 
