@@ -26,35 +26,53 @@ export default function RascaBlock({
 
     const parent = canvas.parentElement;
     if (!parent) return;
-    const rect = parent.getBoundingClientRect();
-    canvas.width = rect.width * window.devicePixelRatio;
-    canvas.height = rect.height * window.devicePixelRatio;
-    canvas.style.width = `${rect.width}px`;
-    canvas.style.height = `${rect.height}px`;
-    ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
 
-    const grad = ctx.createLinearGradient(0, 0, rect.width, rect.height);
-    grad.addColorStop(0, color);
-    grad.addColorStop(1, "#5a0e0e");
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, rect.width, rect.height);
+    let anchoActual = 0;
+    let altoActual = 0;
 
-    ctx.fillStyle = "rgba(255, 248, 231, 0.8)";
-    ctx.font = "italic 18px 'Dancing Script', cursive";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillText("✨ Rascá acá ✨", rect.width / 2, rect.height / 2);
+    const pintarCapa = () => {
+      const rect = parent.getBoundingClientRect();
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.max(1, rect.width * dpr);
+      canvas.height = Math.max(1, rect.height * dpr);
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.scale(dpr, dpr);
+      ctx.globalCompositeOperation = "source-over";
 
-    for (let i = 0; i < 8; i++) {
-      ctx.font = "14px serif";
-      ctx.fillText(
-        "❄",
-        (rect.width / 8) * i + 20,
-        rect.height / 2 + 30 + Math.sin(i) * 10
-      );
-    }
+      const grad = ctx.createLinearGradient(0, 0, rect.width, rect.height);
+      grad.addColorStop(0, color);
+      grad.addColorStop(1, "#5a0e0e");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, rect.width, rect.height);
 
-    ctx.globalCompositeOperation = "destination-out";
+      ctx.fillStyle = "rgba(255, 248, 231, 0.8)";
+      ctx.font = "italic 18px 'Dancing Script', cursive";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("✨ Rascá acá ✨", rect.width / 2, rect.height / 2);
+
+      for (let i = 0; i < 8; i++) {
+        ctx.font = "14px serif";
+        ctx.fillText(
+          "❄",
+          (rect.width / 8) * i + 20,
+          rect.height / 2 + 30 + Math.sin(i) * 10
+        );
+      }
+
+      ctx.globalCompositeOperation = "destination-out";
+      anchoActual = rect.width;
+      altoActual = rect.height;
+    };
+
+    pintarCapa();
+
+    const ro = new ResizeObserver(() => {
+      const rect = parent.getBoundingClientRect();
+      if (Math.abs(rect.width - anchoActual) < 1 && Math.abs(rect.height - altoActual) < 1) return;
+      pintarCapa();
+    });
+    ro.observe(parent);
 
     let drawing = false;
 
@@ -117,6 +135,7 @@ export default function RascaBlock({
     canvas.addEventListener("pointercancel", onUp);
 
     return () => {
+      ro.disconnect();
       canvas.removeEventListener("pointerdown", onDown);
       canvas.removeEventListener("pointermove", onMove);
       canvas.removeEventListener("pointerup", onUp);
