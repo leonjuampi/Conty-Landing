@@ -1119,6 +1119,20 @@
   cursor: pointer;
 }
 
+.adv-rasca-slot .adv-rasca-contenedor {
+  aspect-ratio: auto;
+  max-width: 480px;
+  margin: 10px auto;
+}
+
+.adv-rasca-slot-body {
+  position: relative;
+}
+
+.adv-rasca-slot-body > * {
+  margin: 0 !important;
+}
+
 /* ======== Panel de preview (dev) ======== */
 .adv-preview-panel {
   position: fixed;

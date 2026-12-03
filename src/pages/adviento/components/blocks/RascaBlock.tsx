@@ -1,16 +1,19 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 type Props = {
-  mensaje: string;
+  mensaje?: string;
+  children?: ReactNode;
   hint?: string;
   color?: string;
 };
 
 export default function RascaBlock({
   mensaje,
+  children,
   hint = "Rascá con el dedo o el mouse para descubrir tu sorpresa",
   color = "#8b1a1a",
 }: Props) {
+  const modoSlot = Boolean(children);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [revelado, setRevelado] = useState(false);
   const [resetKey, setResetKey] = useState(0);
@@ -122,9 +125,13 @@ export default function RascaBlock({
   }, [resetKey, color]);
 
   return (
-    <div className="adv-rasca">
+    <div className={`adv-rasca ${modoSlot ? "adv-rasca-slot" : ""}`}>
       <div className="adv-rasca-contenedor">
-        <div className="adv-rasca-contenido">{mensaje}</div>
+        {modoSlot ? (
+          <div className="adv-rasca-slot-body">{children}</div>
+        ) : (
+          <div className="adv-rasca-contenido">{mensaje}</div>
+        )}
         {!revelado && <canvas ref={canvasRef} className="adv-rasca-canvas" />}
       </div>
       <p className="adv-rasca-hint">{revelado ? "¡Ahí está! ✨" : hint}</p>

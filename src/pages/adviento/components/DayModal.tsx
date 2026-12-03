@@ -117,6 +117,17 @@ export default function DayModal({ dia, onCerrar }: Props) {
                   color={block.color}
                 />
               );
+            case "rasca-voucher":
+              return (
+                <RascaBlock key={i} hint={block.hint} color={block.color}>
+                  <VoucherBlock
+                    titulo={block.voucher.titulo}
+                    descripcion={block.voucher.descripcion}
+                    icono={block.voucher.icono}
+                    codigo={block.voucher.codigo}
+                  />
+                </RascaBlock>
+              );
             case "placeholder":
               return (
                 <div key={i} className="adv-placeholder">

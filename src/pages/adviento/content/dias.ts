@@ -48,6 +48,17 @@ export type DayBlock =
       color?: string;
     }
   | {
+      type: "rasca-voucher";
+      hint?: string;
+      color?: string;
+      voucher: {
+        titulo: string;
+        descripcion: string;
+        icono?: string;
+        codigo?: string;
+      };
+    }
+  | {
       type: "placeholder";
       mensaje?: string;
     };
@@ -129,12 +140,15 @@ Te amo mucho, Tuty.`,
       signature: "— Juampi",
     },
     {
-      type: "voucher",
-      titulo: "Caja navideña del Coto",
-      descripcion:
-        "Te ganaste una caja navideña del Coto: pan dulce, sidra, turrón, garrapiñada y los clásicos para armar nuestra mesa de Nochebuena. Pedila cuando quieras y vamos a comprarla juntos.",
-      icono: "🛒",
-      codigo: "MESARIO-DIC",
+      type: "rasca-voucher",
+      hint: "Rascá acá para descubrir qué te traje 🎁",
+      voucher: {
+        titulo: "Caja navideña del Coto",
+        descripcion:
+          "Te ganaste una caja navideña del Coto: pan dulce, sidra, turrón, garrapiñada y los clásicos para armar nuestra mesa de Nochebuena. Pedila cuando quieras y vamos a comprarla juntos.",
+        icono: "🛒",
+        codigo: "MESARIO-DIC",
+      },
     },
   ],
 };
