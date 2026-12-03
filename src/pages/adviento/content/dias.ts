@@ -110,11 +110,41 @@ Te amo, enferma y sana. En diciembre y en todos los meses.`,
   ],
 };
 
+const dia3: Day = {
+  numero: 3,
+  titulo: "Feliz mesario, Tuty",
+  blocks: [
+    {
+      type: "nota",
+      title: "Feliz mesario, mi amor ♥",
+      body: `Hoy, 3 de diciembre, cumplimos otro mesario. Uno más de los que llevamos y uno menos de los que todavía nos quedan por sumar.
+
+Sé que este mes no viene siendo el más fácil en el trabajo. Que llegás cansada, que a veces sentís que no te reconocen lo que vos ponés, que hay cosas que te dan bronca y no está bueno. Lo veo, y me duele verte así.
+
+Pero escuchame bien, Tuty: lo que ellos no te están dando — el reconocimiento, el cariño, los gestos, el "qué grosa sos" — yo te lo voy a dar. Hoy, mañana, el mesario que viene y el de dentro de diez años.
+
+Vos sos una genia. Y yo estoy acá para recordártelo cada vez que haga falta.
+
+Te amo mucho, Tuty.`,
+      signature: "— Juampi",
+    },
+    {
+      type: "voucher",
+      titulo: "Caja navideña del Coto",
+      descripcion:
+        "Te ganaste una caja navideña del Coto: pan dulce, sidra, turrón, garrapiñada y los clásicos para armar nuestra mesa de Nochebuena. Pedila cuando quieras y vamos a comprarla juntos.",
+      icono: "🛒",
+      codigo: "MESARIO-DIC",
+    },
+  ],
+};
+
 export const DIAS: Day[] = [
   dia1,
   dia2,
-  ...Array.from({ length: 23 }, (_, i) => ({
-    numero: i + 3,
+  dia3,
+  ...Array.from({ length: 22 }, (_, i) => ({
+    numero: i + 4,
     blocks: [{ type: "placeholder" as const }],
   })),
 ];
