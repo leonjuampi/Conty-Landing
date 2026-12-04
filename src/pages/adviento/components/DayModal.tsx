@@ -8,6 +8,7 @@ import AudioBlock from "./blocks/AudioBlock";
 import CancionBlock from "./blocks/CancionBlock";
 import VoucherBlock from "./blocks/VoucherBlock";
 import RascaBlock from "./blocks/RascaBlock";
+import BuscaBlock from "./blocks/BuscaBlock";
 
 type Props = {
   dia: Day;
@@ -127,6 +128,37 @@ export default function DayModal({ dia, onCerrar }: Props) {
                     codigo={block.voucher.codigo}
                   />
                 </RascaBlock>
+              );
+            case "busca":
+              return (
+                <BuscaBlock
+                  key={i}
+                  objetivo={block.objetivo}
+                  cantidad={block.cantidad}
+                  distractores={block.distractores}
+                  intro={block.intro}
+                  hint={block.hint}
+                  mensajeExito={block.mensajeExito}
+                />
+              );
+            case "busca-voucher":
+              return (
+                <BuscaBlock
+                  key={i}
+                  objetivo={block.objetivo}
+                  cantidad={block.cantidad}
+                  distractores={block.distractores}
+                  intro={block.intro}
+                  hint={block.hint}
+                  mensajeExito={block.mensajeExito}
+                >
+                  <VoucherBlock
+                    titulo={block.voucher.titulo}
+                    descripcion={block.voucher.descripcion}
+                    icono={block.voucher.icono}
+                    codigo={block.voucher.codigo}
+                  />
+                </BuscaBlock>
               );
             case "placeholder":
               return (

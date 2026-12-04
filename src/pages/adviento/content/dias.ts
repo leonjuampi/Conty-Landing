@@ -59,6 +59,30 @@ export type DayBlock =
       };
     }
   | {
+      type: "busca";
+      objetivo: string;
+      cantidad: number;
+      distractores?: string[];
+      intro?: string;
+      hint?: string;
+      mensajeExito?: string;
+    }
+  | {
+      type: "busca-voucher";
+      objetivo: string;
+      cantidad: number;
+      distractores?: string[];
+      intro?: string;
+      hint?: string;
+      mensajeExito?: string;
+      voucher: {
+        titulo: string;
+        descripcion: string;
+        icono?: string;
+        codigo?: string;
+      };
+    }
+  | {
       type: "placeholder";
       mensaje?: string;
     };
@@ -153,12 +177,37 @@ Te amo mucho, Tuty.`,
   ],
 };
 
+const dia4: Day = {
+  numero: 4,
+  titulo: "Encontrá a los renos",
+  blocks: [
+    {
+      type: "busca-voucher",
+      objetivo: "🦌",
+      cantidad: 5,
+      intro:
+        "Entre los adornos del tablero se escaparon 5 renos de Santa. ¿Podés encontrarlos?",
+      hint: "Tocá donde los veas",
+      mensajeExito:
+        "¡Los encontraste a los 5! 🦌✨ Igual que a mí: siempre te das maña para encontrarme, hasta cuando me escondo detrás del celu.",
+      voucher: {
+        titulo: "Tarde de peli navideña",
+        descripcion:
+          "Una tarde entera para los dos: la peli navideña que vos elijas, chocolate caliente, pochoclos y la manta más grande que encontremos.",
+        icono: "🎬",
+        codigo: "RENOS-5",
+      },
+    },
+  ],
+};
+
 export const DIAS: Day[] = [
   dia1,
   dia2,
   dia3,
-  ...Array.from({ length: 22 }, (_, i) => ({
-    numero: i + 4,
+  dia4,
+  ...Array.from({ length: 21 }, (_, i) => ({
+    numero: i + 5,
     blocks: [{ type: "placeholder" as const }],
   })),
 ];
