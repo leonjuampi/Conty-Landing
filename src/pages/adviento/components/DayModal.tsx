@@ -9,6 +9,7 @@ import CancionBlock from "./blocks/CancionBlock";
 import VoucherBlock from "./blocks/VoucherBlock";
 import RascaBlock from "./blocks/RascaBlock";
 import BuscaBlock from "./blocks/BuscaBlock";
+import ListaBlock from "./blocks/ListaBlock";
 
 type Props = {
   dia: Day;
@@ -159,6 +160,16 @@ export default function DayModal({ dia, onCerrar }: Props) {
                     codigo={block.voucher.codigo}
                   />
                 </BuscaBlock>
+              );
+            case "lista":
+              return (
+                <ListaBlock
+                  key={i}
+                  titulo={block.titulo}
+                  subtitulo={block.subtitulo}
+                  items={block.items}
+                  firma={block.firma}
+                />
               );
             case "placeholder":
               return (

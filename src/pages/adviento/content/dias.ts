@@ -83,6 +83,17 @@ export type DayBlock =
       };
     }
   | {
+      type: "lista";
+      titulo?: string;
+      subtitulo?: string;
+      items: {
+        titulo?: string;
+        body: string;
+        icono?: string;
+      }[];
+      firma?: string;
+    }
+  | {
       type: "placeholder";
       mensaje?: string;
     };
@@ -206,22 +217,37 @@ const dia5: Day = {
   titulo: "5 cosas que amo de vos",
   blocks: [
     {
-      type: "nota",
-      title: "5 cosas que amo de vos",
-      body: `(y mil más que no entran en una sola pantalla)
-
-1. Tu flequillo. Lo acomodás al espejo como si fuera nada, pero ese flequillo me mata hace años. Te enmarca la cara y me siguen dando ganas de tocártelo cada vez que paso por al lado.
-
-2. Que ponés las medias en pares para secar. No sé si es manía o es ingeniería, pero cada par queda perfecto, uno al lado del otro. Las veo colgadas y me río, porque son chiquititas cosas que te hacen vos, y yo las amo todas.
-
-3. Que me hacés sentir en casa aunque estemos haciendo la cola del Coto. Aunque estemos en el auto esperando que cambie el semáforo. Cuando entrás a la pieza, lo que sea que estaba pasando se mejora. No sé cómo lo hacés, pero lo hacés siempre.
-
-4. Que me preguntás cómo estoy yo. Podés estar pasándola tremendamente mal — por el laburo, por lo que sea — y aún así, antes de hablar de vos, me preguntás cómo estoy yo. Eso es una locura, Tuty. Es de las cosas más generosas que vi hacer a nadie.
-
-5. Esos chistes barderos que me contás, y los reels que me mostrás a la noche como si fueran nuevos cada vez, riéndote vos primero, casi ahogándote antes del remate. Me reiría de cualquier cosa que me cuentes vos, pero te juro que también me reiría sola de verte reír así.
-
-Te amo, Tuty.`,
-      signature: "— Juampi",
+      type: "lista",
+      titulo: "5 cosas que amo de vos",
+      subtitulo: "y mil más que no entran en una sola pantalla",
+      items: [
+        {
+          titulo: "Tu flequillo",
+          icono: "🎀",
+          body: "Lo acomodás al espejo como si fuera nada, pero ese flequillo me mata hace años. Te enmarca la cara y me siguen dando ganas de tocártelo cada vez que paso por al lado.",
+        },
+        {
+          titulo: "Las medias en pares",
+          icono: "🧦",
+          body: "No sé si es manía o es ingeniería, pero cada par queda perfecto, uno al lado del otro. Las veo colgadas y me río, porque son chiquititas cosas que te hacen vos, y yo las amo todas.",
+        },
+        {
+          titulo: "Me hacés sentir en casa",
+          icono: "🏠",
+          body: "Aunque estemos haciendo la cola del Coto. Aunque estemos en el auto esperando que cambie el semáforo. Cuando entrás a la pieza, lo que sea que estaba pasando se mejora. No sé cómo lo hacés, pero lo hacés siempre.",
+        },
+        {
+          titulo: "Me preguntás cómo estoy yo",
+          icono: "🫶",
+          body: "Podés estar pasándola tremendamente mal — por el laburo, por lo que sea — y aún así, antes de hablar de vos, me preguntás cómo estoy yo. Eso es una locura, Tuty. Es de las cosas más generosas que vi hacer a nadie.",
+        },
+        {
+          titulo: "Tus chistes y tus reels",
+          icono: "😂",
+          body: "Esos chistes barderos que me contás, y los reels que me mostrás a la noche como si fueran nuevos cada vez, riéndote vos primero, casi ahogándote antes del remate. Me reiría de cualquier cosa que me cuentes vos, pero te juro que también me reiría sola de verte reír así.",
+        },
+      ],
+      firma: "Te amo, Tuty. — Juampi",
     },
   ],
 };
