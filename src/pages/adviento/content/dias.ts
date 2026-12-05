@@ -94,6 +94,22 @@ export type DayBlock =
       firma?: string;
     }
   | {
+      type: "ruleta";
+      intro?: string;
+      forzarPremioEnIntento?: number;
+      sectores: (
+        | { tipo: "seguir"; icono?: string }
+        | {
+            tipo: "premio";
+            id: string;
+            icono: string;
+            titulo: string;
+            descripcion: string;
+            codigo?: string;
+          }
+      )[];
+    }
+  | {
       type: "placeholder";
       mensaje?: string;
     };
@@ -252,14 +268,62 @@ const dia5: Day = {
   ],
 };
 
+const dia6: Day = {
+  numero: 6,
+  titulo: "La ruleta de los premios",
+  blocks: [
+    {
+      type: "ruleta",
+      intro:
+        "Girá la ruleta. Si cae en un premio, es tuyo. Si no, seguí participando — las veces que quieras.",
+      forzarPremioEnIntento: 5,
+      sectores: [
+        { tipo: "seguir" },
+        {
+          tipo: "premio",
+          id: "masaje",
+          icono: "💆",
+          titulo: "Un masaje",
+          descripcion:
+            "Canjeable por un masaje completo de 30 minutos, servido en la cama con aceite y Spotify a elección.",
+          codigo: "RULETA-01",
+        },
+        { tipo: "seguir" },
+        {
+          tipo: "premio",
+          id: "comida",
+          icono: "🍝",
+          titulo: "Tu comida favorita",
+          descripcion:
+            "Elegís vos qué comemos esta semana. Yo cocino o pido, lo que vos quieras.",
+          codigo: "RULETA-02",
+        },
+        { tipo: "seguir" },
+        {
+          tipo: "premio",
+          id: "deseo",
+          icono: "✨",
+          titulo: "Un deseo libre",
+          descripcion:
+            "Pedí algo. Cualquier cosa. Lo que sea que quieras hoy, mañana o esta semana. Yo me encargo.",
+          codigo: "RULETA-03",
+        },
+        { tipo: "seguir" },
+        { tipo: "seguir" },
+      ],
+    },
+  ],
+};
+
 export const DIAS: Day[] = [
   dia1,
   dia2,
   dia3,
   dia4,
   dia5,
-  ...Array.from({ length: 20 }, (_, i) => ({
-    numero: i + 6,
+  dia6,
+  ...Array.from({ length: 19 }, (_, i) => ({
+    numero: i + 7,
     blocks: [{ type: "placeholder" as const }],
   })),
 ];

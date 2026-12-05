@@ -10,6 +10,7 @@ import VoucherBlock from "./blocks/VoucherBlock";
 import RascaBlock from "./blocks/RascaBlock";
 import BuscaBlock from "./blocks/BuscaBlock";
 import ListaBlock from "./blocks/ListaBlock";
+import RuletaBlock from "./blocks/RuletaBlock";
 
 type Props = {
   dia: Day;
@@ -169,6 +170,15 @@ export default function DayModal({ dia, onCerrar }: Props) {
                   subtitulo={block.subtitulo}
                   items={block.items}
                   firma={block.firma}
+                />
+              );
+            case "ruleta":
+              return (
+                <RuletaBlock
+                  key={i}
+                  intro={block.intro}
+                  sectores={block.sectores}
+                  forzarPremioEnIntento={block.forzarPremioEnIntento}
                 />
               );
             case "placeholder":
