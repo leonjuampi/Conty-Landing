@@ -315,6 +315,30 @@ const dia6: Day = {
   ],
 };
 
+const dia7: Day = {
+  numero: 7,
+  titulo: "Calle Italia, 2014",
+  blocks: [
+    {
+      type: "video",
+      src: "/adviento/assets/dia-07/calle-italia-2014.mp4",
+      caption: "Calle Italia · septiembre de 2014",
+    },
+    {
+      type: "nota",
+      title: "Calle Italia, 2014",
+      body: `2014. Nuestro primer año de novios. Yo parado en la parada de la calle Italia, esperándote, con la misma cara de tonto que todavía pongo cada vez que te espero. No me acuerdo bien a dónde íbamos ese día — seguro a hacer algo, como siempre con nosotros — pero sí me acuerdo de haber sacado el celu y filmar.
+
+Y sí, ya sé: nunca te gustó mucho que yo grabe videos así. Siempre te quejaste un poco por eso. Pero mirá, Tuty — hoy, más de 10 años después, agradezco cada video pelotudo que me puse a grabar sin que te enteraras. Porque hoy puedo abrir esto y volver ahí. Verte caminar por la calle Italia como si tuviera 25 años otra vez.
+
+Esta puertita no tiene mucho de Navidad. Tiene mucho de nosotros.
+
+Te amo, hoy y en 2014.`,
+      signature: "— Juampi",
+    },
+  ],
+};
+
 export const DIAS: Day[] = [
   dia1,
   dia2,
@@ -322,8 +346,9 @@ export const DIAS: Day[] = [
   dia4,
   dia5,
   dia6,
-  ...Array.from({ length: 19 }, (_, i) => ({
-    numero: i + 7,
+  dia7,
+  ...Array.from({ length: 18 }, (_, i) => ({
+    numero: i + 8,
     blocks: [{ type: "placeholder" as const }],
   })),
 ];
