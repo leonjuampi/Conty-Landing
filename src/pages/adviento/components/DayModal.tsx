@@ -11,6 +11,7 @@ import RascaBlock from "./blocks/RascaBlock";
 import BuscaBlock from "./blocks/BuscaBlock";
 import ListaBlock from "./blocks/ListaBlock";
 import RuletaBlock from "./blocks/RuletaBlock";
+import CartasBlock from "./blocks/CartasBlock";
 
 type Props = {
   dia: Day;
@@ -179,6 +180,16 @@ export default function DayModal({ dia, onCerrar }: Props) {
                   intro={block.intro}
                   sectores={block.sectores}
                   forzarPremioEnIntento={block.forzarPremioEnIntento}
+                />
+              );
+            case "cartas":
+              return (
+                <CartasBlock
+                  key={i}
+                  intro={block.intro}
+                  cartas={block.cartas}
+                  cantidadAElegir={block.cantidadAElegir}
+                  mensajeFinal={block.mensajeFinal}
                 />
               );
             case "placeholder":

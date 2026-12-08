@@ -110,6 +110,17 @@ export type DayBlock =
       )[];
     }
   | {
+      type: "cartas";
+      intro?: string;
+      cantidadAElegir?: number;
+      mensajeFinal?: string;
+      cartas: {
+        id: string;
+        icono: string;
+        mensaje: string;
+      }[];
+    }
+  | {
       type: "placeholder";
       mensaje?: string;
     };
@@ -339,6 +350,59 @@ Te amo, hoy y en 2014.`,
   ],
 };
 
+const dia8: Day = {
+  numero: 8,
+  titulo: "Cartas de la suerte",
+  blocks: [
+    {
+      type: "cartas",
+      intro:
+        "Elegí 3 de las 6 cartas. Cada una es una promesa mía para esta semana. No vale espiar — solo dejate llevar.",
+      cantidadAElegir: 3,
+      mensajeFinal:
+        "Esas tres son para vos esta semana. Yo me encargo de que se cumplan ✨",
+      cartas: [
+        {
+          id: "abrazos",
+          icono: "🫂",
+          mensaje:
+            "Esta semana vas a ser abrazada mucho, pero mucho. Te lo prometo.",
+        },
+        {
+          id: "reconocimiento",
+          icono: "⭐",
+          mensaje:
+            "En los próximos días alguien te va a decir lo mucho que vale lo que hacés. (Spoiler: voy a ser yo.)",
+        },
+        {
+          id: "merienda",
+          icono: "🍰",
+          mensaje:
+            "Te espera una regia merienda esta semana. Yo pongo las masitas, vos elegís la tarde.",
+        },
+        {
+          id: "sorpresa",
+          icono: "🎁",
+          mensaje:
+            "En algún momento de esta semana vas a tener una sorpresa chiquita. No te la voy a adelantar.",
+        },
+        {
+          id: "risas",
+          icono: "😂",
+          mensaje:
+            "Vas a reírte fuerte, hasta llorar, en los próximos 7 días. Te lo garantizo.",
+        },
+        {
+          id: "tarea",
+          icono: "✨",
+          mensaje:
+            "Una tarea pesada de tu lista se va a resolver antes de lo que pensás. (Porque la voy a hacer yo.)",
+        },
+      ],
+    },
+  ],
+};
+
 export const DIAS: Day[] = [
   dia1,
   dia2,
@@ -347,8 +411,9 @@ export const DIAS: Day[] = [
   dia5,
   dia6,
   dia7,
-  ...Array.from({ length: 18 }, (_, i) => ({
-    numero: i + 8,
+  dia8,
+  ...Array.from({ length: 17 }, (_, i) => ({
+    numero: i + 9,
     blocks: [{ type: "placeholder" as const }],
   })),
 ];
