@@ -403,6 +403,27 @@ const dia8: Day = {
   ],
 };
 
+const dia9: Day = {
+  numero: 9,
+  titulo: "Para vos, esta noche",
+  blocks: [
+    {
+      type: "nota",
+      title: "Para vos, esta noche",
+      body: `"From now on, our troubles will be out of sight." Esa frase me la quedé para vos. Aunque sepamos que no es tan así, hay algo lindo en imaginárselo: que los líos se bajen un ratito, que haya luces, que estemos juntos.
+
+"Through the years we all will be together" — así vamos, Tuty. Año tras año, Navidad tras Navidad.
+
+Dale play. Pensá en nosotros.`,
+      signature: "— Juampi",
+    },
+    {
+      type: "cancion",
+      youtubeId: "l3l83C-we-k",
+    },
+  ],
+};
+
 export const DIAS: Day[] = [
   dia1,
   dia2,
@@ -412,8 +433,9 @@ export const DIAS: Day[] = [
   dia6,
   dia7,
   dia8,
-  ...Array.from({ length: 17 }, (_, i) => ({
-    numero: i + 9,
+  dia9,
+  ...Array.from({ length: 16 }, (_, i) => ({
+    numero: i + 10,
     blocks: [{ type: "placeholder" as const }],
   })),
 ];
