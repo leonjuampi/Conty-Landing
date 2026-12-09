@@ -424,6 +424,45 @@ Dale play. Pensá en nosotros.`,
   ],
 };
 
+const dia10: Day = {
+  numero: 10,
+  titulo: "Nuestras Navidades",
+  blocks: [
+    {
+      type: "galeria",
+      fotos: [
+        {
+          src: "/adviento/assets/dia-10/navidad1.jpg",
+          caption: "Navidad 2015 · nuestra segunda juntos",
+          alt: "Tuty y Juampi, Navidad 2015",
+        },
+        {
+          src: "/adviento/assets/dia-10/navidad2.jpg",
+          caption: "Navidad 2017",
+          alt: "Tuty y Juampi, Navidad 2017",
+        },
+        {
+          src: "/adviento/assets/dia-10/cajacoto.jpg",
+          caption: "Diciembre 2026 · la caja del Coto, canjeada",
+          alt: "Tuty recibiendo la caja navideña del Coto",
+        },
+      ],
+    },
+    {
+      type: "nota",
+      title: "Nuestras Navidades",
+      body: `Mirá estas tres.
+
+La primera, 2015 — ya éramos nosotros, pero recién arrancábamos. La segunda, 2017 — ya sabíamos que íbamos para largo. Y la última, hace unos días. La caja del Coto que canjeaste de la raspadita del día 3 ✨
+
+Cada diciembre fuimos distintos, pero siempre fuimos nosotros.
+
+Te amo, Tuty. Y gracias por canjear ese voucher — fue mi parte favorita de la semana.`,
+      signature: "— Juampi",
+    },
+  ],
+};
+
 export const DIAS: Day[] = [
   dia1,
   dia2,
@@ -434,8 +473,9 @@ export const DIAS: Day[] = [
   dia7,
   dia8,
   dia9,
-  ...Array.from({ length: 16 }, (_, i) => ({
-    numero: i + 10,
+  dia10,
+  ...Array.from({ length: 15 }, (_, i) => ({
+    numero: i + 11,
     blocks: [{ type: "placeholder" as const }],
   })),
 ];
