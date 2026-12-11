@@ -463,6 +463,53 @@ Te amo, Tuty. Y gracias por canjear ese voucher — fue mi parte favorita de la 
   ],
 };
 
+const dia11: Day = {
+  numero: 11,
+  titulo: "5 lugares a los que quiero volver con vos",
+  blocks: [
+    {
+      type: "lista",
+      titulo: "5 lugares a los que quiero volver con vos",
+      items: [
+        {
+          titulo: "Chile",
+          icono: "🇨🇱",
+          body: "Volvimos de ahí distintos. Habíamos pasado un momento feo justo antes, y en el camino de vuelta ya éramos otros — más juntos, más fuertes, más nosotros. Quiero volver para acordarme de que podemos con todo.",
+          foto: { src: "/adviento/assets/dia-11/chile.jpg", alt: "Chile" },
+        },
+        {
+          titulo: "Viña del Mar",
+          icono: "🌊",
+          body: "Nunca disfrutamos tanto una playa como esa. Las olas, el sol, vos riéndote sin apuro. Quiero volver a ese pedacito de nosotros, donde el tiempo se nos hacía largo de la mejor manera.",
+          foto: {
+            src: "/adviento/assets/dia-11/vina-del-mar.jpg",
+            alt: "Viña del Mar",
+          },
+        },
+        {
+          titulo: "Santa Fe",
+          icono: "🚗",
+          body: "Nuestro primer viaje largo con el auto nuestro. Me acuerdo de las risas, de los chistes malos que nos contamos para no dormirnos. Quiero volver a hacer esos kilómetros con vos de copiloto.",
+          foto: { src: "/adviento/assets/dia-11/santa-fe.jpg", alt: "Santa Fe" },
+        },
+        {
+          titulo: "Una mesa a la tarde",
+          icono: "☕",
+          body: "Salir a merendar es nuestra cosa. Medialunas, café con leche, un scon de queso de más \"por las dudas\" — da igual el día o el lugar. Quiero volver a sentarnos a esa mesa, cualquier tarde, sin motivo.",
+          foto: { src: "/adviento/assets/dia-11/cafe.jpg", alt: "Salir a merendar" },
+        },
+        {
+          titulo: "La cancha del Bicho",
+          icono: "⚽",
+          body: "Nos une el amor por Argentinos. Esa es toda la explicación. Quiero volver a la tribuna con vos, con la bufanda al cuello, esperando que salga el gol que soñamos.",
+          foto: { src: "/adviento/assets/dia-11/cancha.jpg", alt: "La cancha de Argentinos Juniors" },
+        },
+      ],
+      firma: "Te amo, Tuty. — Juampi",
+    },
+  ],
+};
+
 export const DIAS: Day[] = [
   dia1,
   dia2,
@@ -474,8 +521,9 @@ export const DIAS: Day[] = [
   dia8,
   dia9,
   dia10,
-  ...Array.from({ length: 15 }, (_, i) => ({
-    numero: i + 11,
+  dia11,
+  ...Array.from({ length: 14 }, (_, i) => ({
+    numero: i + 12,
     blocks: [{ type: "placeholder" as const }],
   })),
 ];
