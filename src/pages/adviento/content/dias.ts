@@ -510,6 +510,27 @@ const dia11: Day = {
   ],
 };
 
+const dia12: Day = {
+  numero: 12,
+  blocks: [
+    {
+      type: "foto",
+      src: "/adviento/assets/dia-12/tuty.jpg",
+      alt: "Tuty hermosa",
+    },
+    {
+      type: "nota",
+      title: "Sos hermosa",
+      body:
+        "Hoy no hay juego, ni voucher, ni canción. Hoy solamente quiero decirte que sos hermosa.\n\n" +
+        "Sos el amor de mi vida. Sos el motivo por el que salgo a caminar todos los días. Sos la razón de todas mis sonrisas, incluso de las que me salen sin querer, cuando me acuerdo de algo que dijiste o hiciste.\n\n" +
+        "Sos esa loquita que me robó el corazón hace años y que lo sigue haciendo cada día, como si fuera la primera vez.\n\n" +
+        "Y te prometo una cosa: siempre, siempre, siempre voy a estar al lado tuyo. Y vos al lado mío. Pase lo que pase, estemos donde estemos, haga frío o calor, estemos bien o mal — yo acá, agarrándote la mano.",
+      signature: "Te amo, hermosa mía. — Juampi",
+    },
+  ],
+};
+
 export const DIAS: Day[] = [
   dia1,
   dia2,
@@ -522,8 +543,9 @@ export const DIAS: Day[] = [
   dia9,
   dia10,
   dia11,
-  ...Array.from({ length: 14 }, (_, i) => ({
-    numero: i + 12,
+  dia12,
+  ...Array.from({ length: 13 }, (_, i) => ({
+    numero: i + 13,
     blocks: [{ type: "placeholder" as const }],
   })),
 ];
