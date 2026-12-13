@@ -531,6 +531,26 @@ const dia12: Day = {
   ],
 };
 
+const dia13: Day = {
+  numero: 13,
+  blocks: [
+    {
+      type: "video",
+      src: "/adviento/assets/dia-13/zapatilla.mp4",
+      caption: "La zapatilla asesina · playa, 2026",
+    },
+    {
+      type: "nota",
+      title: "La zapatilla asesina",
+      body:
+        "Dos personas normales en la playa: sacan fotos, se meten al mar, miran el atardecer.\n\n" +
+        "Nosotros: armamos una producción cinematográfica con una zapatilla gigante persiguiéndome para aplastarme. Y nos reímos como si fuera lo más gracioso del mundo. Y encima lo guardamos.\n\n" +
+        "Te amo porque sos la única con la que puedo hacer este tipo de cosas sin que me miren raro. Capaz sí me mirás raro, pero igual te prendés. Eso es amor.",
+      signature: "— Juampi (víctima de la zapatilla)",
+    },
+  ],
+};
+
 export const DIAS: Day[] = [
   dia1,
   dia2,
@@ -544,8 +564,9 @@ export const DIAS: Day[] = [
   dia10,
   dia11,
   dia12,
-  ...Array.from({ length: 13 }, (_, i) => ({
-    numero: i + 13,
+  dia13,
+  ...Array.from({ length: 12 }, (_, i) => ({
+    numero: i + 14,
     blocks: [{ type: "placeholder" as const }],
   })),
 ];
