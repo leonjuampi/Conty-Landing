@@ -1831,3 +1831,169 @@
 .adv-preview-btn:hover {
   background: var(--adv-bordo-claro);
 }
+
+/* ============================================
+   Atrapá los regalos
+   ============================================ */
+.adv-atrapa {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  padding: 8px 4px 4px;
+}
+
+.adv-atrapa-intro {
+  color: #2a1f10;
+  text-align: center;
+  font-size: 1rem;
+  line-height: 1.5;
+  margin: 0;
+  font-weight: 500;
+}
+
+.adv-atrapa-reglas {
+  list-style: none;
+  padding: 0;
+  margin: 4px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.95rem;
+  color: #2a1f10;
+  width: 100%;
+  max-width: 360px;
+}
+
+.adv-atrapa-reglas li {
+  background: rgba(139, 26, 26, 0.06);
+  border: 1px solid rgba(139, 26, 26, 0.18);
+  padding: 10px 16px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.adv-atrapa-reglas strong {
+  color: var(--adv-bordo);
+  font-weight: 700;
+}
+
+.adv-atrapa-boton {
+  background: linear-gradient(135deg, var(--adv-bordo-claro), var(--adv-bordo));
+  color: var(--adv-crema);
+  border: none;
+  padding: 12px 28px;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  box-shadow: 0 4px 12px rgba(139, 26, 26, 0.35);
+  align-self: center;
+  margin-top: 6px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.adv-atrapa-boton:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(139, 26, 26, 0.5);
+}
+
+.adv-atrapa-hint {
+  text-align: center;
+  color: #6b5a3f;
+  font-size: 0.82rem;
+  margin: 2px 0 0;
+  font-style: italic;
+}
+
+.adv-atrapa-hud {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 0;
+}
+
+.adv-atrapa-chip {
+  background: var(--adv-bordo);
+  color: var(--adv-crema);
+  border: 1px solid var(--adv-dorado);
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.adv-atrapa-area {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  max-height: 540px;
+  border-radius: 16px;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+  border: 2px solid var(--adv-dorado);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3), inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+.adv-atrapa-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.adv-atrapa-final {
+  text-align: center;
+  padding: 18px 14px;
+  border-radius: 14px;
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.adv-atrapa-final-ok {
+  background: linear-gradient(135deg, rgba(15, 81, 50, 0.15), rgba(15, 81, 50, 0.05));
+  border: 2px solid var(--adv-verde);
+}
+
+.adv-atrapa-final-ko {
+  background: linear-gradient(135deg, rgba(139, 26, 26, 0.1), rgba(139, 26, 26, 0.03));
+  border: 2px solid var(--adv-bordo);
+}
+
+.adv-atrapa-final-titulo {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #2a1f10;
+  margin: 0;
+}
+
+.adv-atrapa-final-ok .adv-atrapa-final-titulo {
+  color: var(--adv-verde-oscuro);
+}
+
+.adv-atrapa-final-ko .adv-atrapa-final-titulo {
+  color: var(--adv-bordo);
+}
+
+.adv-atrapa-final-msg {
+  font-size: 0.96rem;
+  color: #2a1f10;
+  line-height: 1.55;
+  margin: 0;
+  max-width: 380px;
+}
+
+.adv-atrapa-final-stats {
+  font-size: 0.82rem;
+  color: #6b5a3f;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}

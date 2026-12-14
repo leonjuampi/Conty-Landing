@@ -12,6 +12,7 @@ import BuscaBlock from "./blocks/BuscaBlock";
 import ListaBlock from "./blocks/ListaBlock";
 import RuletaBlock from "./blocks/RuletaBlock";
 import CartasBlock from "./blocks/CartasBlock";
+import AtrapaBlock from "./blocks/AtrapaBlock";
 
 type Props = {
   dia: Day;
@@ -190,6 +191,18 @@ export default function DayModal({ dia, onCerrar }: Props) {
                   cartas={block.cartas}
                   cantidadAElegir={block.cantidadAElegir}
                   mensajeFinal={block.mensajeFinal}
+                />
+              );
+            case "atrapa":
+              return (
+                <AtrapaBlock
+                  key={i}
+                  intro={block.intro}
+                  objetivo={block.objetivo}
+                  maxCarbon={block.maxCarbon}
+                  duracionSeg={block.duracionSeg}
+                  mensajeExito={block.mensajeExito}
+                  hint={block.hint}
                 />
               );
             case "placeholder":

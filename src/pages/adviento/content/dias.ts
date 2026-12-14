@@ -121,6 +121,15 @@ export type DayBlock =
       }[];
     }
   | {
+      type: "atrapa";
+      intro?: string;
+      objetivo?: number;
+      maxCarbon?: number;
+      duracionSeg?: number;
+      mensajeExito?: string;
+      hint?: string;
+    }
+  | {
       type: "placeholder";
       mensaje?: string;
     };
@@ -551,6 +560,44 @@ const dia13: Day = {
   ],
 };
 
+const dia14: Day = {
+  numero: 14,
+  blocks: [
+    {
+      type: "atrapa",
+      intro: "El Grinch se escapó del Polo Norte y está tirando regalos por todos lados. Atrapá todos los que puedas — pero esquivá el carbón 🪨",
+      objetivo: 14,
+      maxCarbon: 3,
+      duracionSeg: 22,
+      hint: "Deslizá el dedo (o el mouse) para mover la canasta",
+      mensajeExito:
+        "Obvio que ganaste. Estos 14 regalos son todos tuyos — y también los próximos 11 días del calendario. Nos vemos mañana.",
+    },
+  ],
+};
+
+const dia15: Day = {
+  numero: 15,
+  blocks: [
+    {
+      type: "nota",
+      title: "Mitad del camino",
+      body:
+        "Ya pasamos la mitad del adviento. 10 días más y rompemos el pan dulce.\n\n" +
+        "Mientras tanto — esto es para vos:",
+      signature: "— Juampi",
+    },
+    {
+      type: "voucher",
+      titulo: "Vale por tu día",
+      descripcion:
+        "Un día entero elegido por vos. Desayuno, almuerzo, película, actividad, cena. Vos mandás, yo ejecuto. Canjeable antes del 31 de enero.",
+      icono: "🎟️",
+      codigo: "TUDIA-2026",
+    },
+  ],
+};
+
 export const DIAS: Day[] = [
   dia1,
   dia2,
@@ -565,8 +612,10 @@ export const DIAS: Day[] = [
   dia11,
   dia12,
   dia13,
-  ...Array.from({ length: 12 }, (_, i) => ({
-    numero: i + 14,
+  dia14,
+  dia15,
+  ...Array.from({ length: 10 }, (_, i) => ({
+    numero: i + 16,
     blocks: [{ type: "placeholder" as const }],
   })),
 ];
