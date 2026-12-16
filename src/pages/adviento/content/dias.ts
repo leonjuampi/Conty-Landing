@@ -130,6 +130,13 @@ export type DayBlock =
       hint?: string;
     }
   | {
+      type: "carrera";
+      intro?: string;
+      personajeSrc: string;
+      duracionSeg?: number;
+      mensajeExito?: string;
+    }
+  | {
       type: "placeholder";
       mensaje?: string;
     };
@@ -576,6 +583,21 @@ const dia14: Day = {
   ],
 };
 
+const dia16: Day = {
+  numero: 16,
+  blocks: [
+    {
+      type: "carrera",
+      intro:
+        "Esta noche nos tocó a nosotros. Subite al trineo conmigo — tenemos 60 segundos para repartir regalos, esquivar al Grinch y hacer todas las entregas que podamos 🎄",
+      personajeSrc: "/adviento/assets/dia-16/nosotros.jpg",
+      duracionSeg: 60,
+      mensajeExito:
+        "Misión cumplida, equipo. Gracias por bancar siempre del otro lado del trineo. Te amo, Tuty.",
+    },
+  ],
+};
+
 const dia15: Day = {
   numero: 15,
   blocks: [
@@ -614,8 +636,9 @@ export const DIAS: Day[] = [
   dia13,
   dia14,
   dia15,
-  ...Array.from({ length: 10 }, (_, i) => ({
-    numero: i + 16,
+  dia16,
+  ...Array.from({ length: 9 }, (_, i) => ({
+    numero: i + 17,
     blocks: [{ type: "placeholder" as const }],
   })),
 ];

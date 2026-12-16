@@ -13,6 +13,7 @@ import ListaBlock from "./blocks/ListaBlock";
 import RuletaBlock from "./blocks/RuletaBlock";
 import CartasBlock from "./blocks/CartasBlock";
 import AtrapaBlock from "./blocks/AtrapaBlock";
+import CarreraBlock from "./blocks/CarreraBlock";
 
 type Props = {
   dia: Day;
@@ -203,6 +204,16 @@ export default function DayModal({ dia, onCerrar }: Props) {
                   duracionSeg={block.duracionSeg}
                   mensajeExito={block.mensajeExito}
                   hint={block.hint}
+                />
+              );
+            case "carrera":
+              return (
+                <CarreraBlock
+                  key={i}
+                  intro={block.intro}
+                  personajeSrc={block.personajeSrc}
+                  duracionSeg={block.duracionSeg}
+                  mensajeExito={block.mensajeExito}
                 />
               );
             case "placeholder":
