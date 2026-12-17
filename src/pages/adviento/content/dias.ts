@@ -583,6 +583,31 @@ const dia14: Day = {
   ],
 };
 
+const dia17: Day = {
+  numero: 17,
+  blocks: [
+    {
+      type: "nota",
+      title: "Jugaste un montón, campeona",
+      body:
+        "Me di cuenta de algo: te hice jugar bastante estos días — buscar renos, raspar raspaditas, elegir cartas, atrapar regalos, subirte al trineo conmigo — y no te di ningún premio real.\n\n" +
+        "Error mío. Lo arreglo ahora, y de una.\n\n" +
+        "Este fin de semana vienen tres planes navideños, uno por día. Viernes, sábado y domingo — un regalo distinto cada uno, todos de Navidad, todos míos para vos.\n\n" +
+        "De lo que te toca mañana te cuento acá abajo 👇\n\n" +
+        "Lo del sábado y el domingo te las revelo mañana mismo. Por ahora solo sabé esto: vas a necesitar venir muy fachera.",
+      signature: "— Juampi, gerente de recompensas",
+    },
+    {
+      type: "voucher",
+      titulo: "Concierto navideño · Usina del Arte",
+      descripcion:
+        "Mañana viernes 18 nos vamos a escuchar a la Banda Sinfónica de la Ciudad tocar música de Navidad en la Usina del Arte. Ponete muy fachera — yo también me arreglo. Espero que te guste tanto como creo que te va a gustar.",
+      icono: "🎻",
+      codigo: "VIE-18-SINFO",
+    },
+  ],
+};
+
 const dia16: Day = {
   numero: 16,
   blocks: [
@@ -637,8 +662,9 @@ export const DIAS: Day[] = [
   dia14,
   dia15,
   dia16,
-  ...Array.from({ length: 9 }, (_, i) => ({
-    numero: i + 17,
+  dia17,
+  ...Array.from({ length: 8 }, (_, i) => ({
+    numero: i + 18,
     blocks: [{ type: "placeholder" as const }],
   })),
 ];
