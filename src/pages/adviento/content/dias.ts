@@ -583,6 +583,52 @@ const dia14: Day = {
   ],
 };
 
+const dia18: Day = {
+  numero: 18,
+  blocks: [
+    {
+      type: "nota",
+      title: "Día 1 del fin de semana premium",
+      body:
+        "Esta noche salimos — Usina del Arte, Banda Sinfónica, música navideña. Me emociona llevarte.\n\n" +
+        "Para el sábado te paso el detalle acá abajo 👇\n\n" +
+        "Fachera sigue siendo la consigna. Van a ser tres noches seguidas, así que planeá los outfits con tiempo (y yo me pongo las pilas también).",
+      signature: "— Juampi",
+    },
+    {
+      type: "voucher",
+      titulo: "Fever · Candlelight de Navidad",
+      descripcion:
+        "Sábado 19 a la noche. Es un concierto de Fever — concierto íntimo a la luz de cientos de velas, con músicos tocando repertorio navideño en vivo. Sin luces fuertes, sin apuros. Solo velas, música y nosotros dos.",
+      icono: "🕯️",
+      codigo: "SAB-19-FEVER",
+    },
+  ],
+};
+
+const dia19: Day = {
+  numero: 19,
+  blocks: [
+    {
+      type: "nota",
+      title: "Y llegamos al tercero",
+      body:
+        "Último día del fin de semana premium, y te lo guardé para el final a propósito.\n\n" +
+        "Este es el premio que más ilusión me hizo cuando lo pensé. Te juro que vengo apretando los dientes para no spoilearte desde el lunes.\n\n" +
+        "Abrí el vale 👇 — preparate.",
+      signature: "— Juampi",
+    },
+    {
+      type: "voucher",
+      titulo: "El Cascanueces · Teatro Colón",
+      descripcion:
+        "Domingo 20. Vos y yo en el Colón viendo El Cascanueces — el clásico navideño por excelencia, en el teatro más lindo del mundo. Era el plan que más ganas tenía de regalarte. Ya casi.",
+      icono: "🩰",
+      codigo: "DOM-20-COLON",
+    },
+  ],
+};
+
 const dia17: Day = {
   numero: 17,
   blocks: [
@@ -663,8 +709,10 @@ export const DIAS: Day[] = [
   dia15,
   dia16,
   dia17,
-  ...Array.from({ length: 8 }, (_, i) => ({
-    numero: i + 18,
+  dia18,
+  dia19,
+  ...Array.from({ length: 6 }, (_, i) => ({
+    numero: i + 20,
     blocks: [{ type: "placeholder" as const }],
   })),
 ];
