@@ -14,6 +14,7 @@ import RuletaBlock from "./blocks/RuletaBlock";
 import CartasBlock from "./blocks/CartasBlock";
 import AtrapaBlock from "./blocks/AtrapaBlock";
 import CarreraBlock from "./blocks/CarreraBlock";
+import TutyAventuraBlock from "./blocks/TutyAventuraBlock";
 
 type Props = {
   dia: Day;
@@ -213,6 +214,14 @@ export default function DayModal({ dia, onCerrar }: Props) {
                   intro={block.intro}
                   personajeSrc={block.personajeSrc}
                   duracionSeg={block.duracionSeg}
+                  mensajeExito={block.mensajeExito}
+                />
+              );
+            case "tuty-aventura":
+              return (
+                <TutyAventuraBlock
+                  key={i}
+                  intro={block.intro}
                   mensajeExito={block.mensajeExito}
                 />
               );

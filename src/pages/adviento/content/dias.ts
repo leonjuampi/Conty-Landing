@@ -137,6 +137,11 @@ export type DayBlock =
       mensajeExito?: string;
     }
   | {
+      type: "tuty-aventura";
+      intro?: string;
+      mensajeExito?: string;
+    }
+  | {
       type: "placeholder";
       mensaje?: string;
     };
@@ -625,6 +630,19 @@ const dia21: Day = {
   ],
 };
 
+const dia23: Day = {
+  numero: 23,
+  blocks: [
+    {
+      type: "tuty-aventura",
+      intro:
+        "El Grinch escondió los regalos por todo el pueblito y dejó a sus duendes vigilando. Hoy la protagonista sos vos — recuperá los 8 regalos y volvé a casa 🎁",
+      mensajeExito:
+        "Obvio que los encontraste todos. Si hay alguien que puede con el Grinch y sus duendes, sos vos. Mañana es Nochebuena, Tuty.",
+    },
+  ],
+};
+
 const dia22: Day = {
   numero: 22,
   blocks: [
@@ -778,8 +796,9 @@ export const DIAS: Day[] = [
   dia20,
   dia21,
   dia22,
-  ...Array.from({ length: 3 }, (_, i) => ({
-    numero: i + 23,
+  dia23,
+  ...Array.from({ length: 2 }, (_, i) => ({
+    numero: i + 24,
     blocks: [{ type: "placeholder" as const }],
   })),
 ];
