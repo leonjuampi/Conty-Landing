@@ -583,6 +583,70 @@ const dia14: Day = {
   ],
 };
 
+const dia20: Day = {
+  numero: 20,
+  blocks: [
+    {
+      type: "video",
+      src: "/adviento/assets/dia-20/running-home.mp4",
+      caption: "Running Home to You · pixel art nuestro",
+    },
+    {
+      type: "nota",
+      title: "Running home to you",
+      body:
+        "Esta es una de nuestras canciones. La que Barry le dedica a Iris en Flash — \"no importa cuán lejos tenga que ir, siempre voy a volver corriendo a mi casa, y mi casa sos vos\".\n\n" +
+        "Me copa porque es exactamente lo que siento. Da igual el día que haya tenido, el humor con el que vuelva, el laburo que me agote — abrir la puerta y encontrarte es volver a casa.\n\n" +
+        "Vos sos el lugar al que corro.",
+      signature: "— Juampi",
+    },
+  ],
+};
+
+const dia21: Day = {
+  numero: 21,
+  blocks: [
+    {
+      type: "foto",
+      src: "/adviento/assets/dia-21/lego.jpg",
+      alt: "Cuadro Lego con nosotros dos y la frase \"Keep running home to you\"",
+      caption: "21 de diciembre 2026 · para que se quede en casa",
+    },
+    {
+      type: "nota",
+      title: "Lo mismo, pero para colgar",
+      body:
+        "Ayer te lo dije en video. Hoy te lo dejo en algo que se queda.\n\n" +
+        "Un cuadrito Lego, nosotros dos, la misma frase de ayer. Lo pedí a propósito para hoy — por eso aparece la fecha de la puertita escrita ahí arriba.\n\n" +
+        "Es chico, cabe en cualquier pared, pero ya está lleno de significado. Elegí dónde lo queremos colgar y lo colgamos juntos.\n\n" +
+        "Siempre corro a casa. Siempre vas a ser vos.",
+      signature: "— Juampi",
+    },
+  ],
+};
+
+const dia22: Day = {
+  numero: 22,
+  blocks: [
+    {
+      type: "foto",
+      src: "/adviento/assets/dia-22/multiverso.jpg",
+      alt: "Nosotros dos en ocho universos distintos: Simpsons, Pixar, Ghibli, anime, polaroid, fútbol, 16 bits y Lego",
+      caption: "El multiverso · nosotros en cualquier dimensión",
+    },
+    {
+      type: "nota",
+      title: "En cualquier universo",
+      body:
+        "Ayer te dejé un cuadrito Lego real. Hoy me puse a pensar en los otros universos posibles — y resulta que en todos pasa lo mismo.\n\n" +
+        "Simpsons. Pixar. Ghibli. Anime. Polaroid de viaje. Cancha del Bicho. 16 bits. Lego.\n\n" +
+        "Cambia el estilo, cambia la paleta, cambia el mundo. No cambia la foto — vos y yo, en todas.\n\n" +
+        "Da igual el universo que nos toque. En todos voy a estar al lado tuyo — cuidándote, protegiéndote, amándote para toda la vida.",
+      signature: "— Juampi",
+    },
+  ],
+};
+
 const dia18: Day = {
   numero: 18,
   blocks: [
@@ -711,8 +775,11 @@ export const DIAS: Day[] = [
   dia17,
   dia18,
   dia19,
-  ...Array.from({ length: 6 }, (_, i) => ({
-    numero: i + 20,
+  dia20,
+  dia21,
+  dia22,
+  ...Array.from({ length: 3 }, (_, i) => ({
+    numero: i + 23,
     blocks: [{ type: "placeholder" as const }],
   })),
 ];
