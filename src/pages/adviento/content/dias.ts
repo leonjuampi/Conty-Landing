@@ -90,6 +90,7 @@ export type DayBlock =
         titulo?: string;
         body: string;
         icono?: string;
+        foto?: { src: string; alt?: string };
       }[];
       firma?: string;
     }
@@ -643,6 +644,58 @@ const dia23: Day = {
   ],
 };
 
+const dia24: Day = {
+  numero: 24,
+  titulo: "Nochebuena",
+  blocks: [
+    {
+      type: "foto",
+      src: "/adviento/assets/dia-24/pile-2.jpg",
+      alt: "Nosotros dos en la pileta, riéndonos",
+      caption: "24 de diciembre · la pile",
+    },
+    {
+      type: "nota",
+      title: "Otra Navidad juntos",
+      body:
+        "Hoy estuvimos en la pileta. Nos reímos muchísimo, y encima te quemaste toda. En el momento parecía un montón. ¡Después nos dimos cuenta de que no fue para tanto!\n\n" +
+        "Siempre nos pasa eso: lo que parece enorme se achica cuando lo miramos juntos.\n\n" +
+        "Y acá estamos de nuevo. Otra Nochebuena, otra Navidad, nuestra familia de dos. No hay nada que me haga más feliz que eso. Nada.\n\n" +
+        "Otra noche para sentarnos y contarnos lo que más queremos el uno del otro. Para soñar un poco en voz alta. Para seguir armando este futuro que estamos construyendo de a dos.\n\n" +
+        "Te amo tanto, Tuty. Y te lo quiero decir completo, sin esconder nada: aunque me haya sentido mal — sí, lo digo en presente y en pasado — lo único que quería era que tuvieras las fiestas que te merecés. Que no te faltara nada. Que la pasaras como vos merecés pasarla.\n\n" +
+        "Ojalá algún día pueda darte todo lo que te imagino. Mientras tanto te doy lo que tengo, que es todo, y es todos los días.\n\n" +
+        "Te amo.",
+      signature: "— Juampi",
+    },
+    {
+      type: "foto",
+      src: "/adviento/assets/dia-24/pile-1.jpg",
+      alt: "Nosotros dos con gorritos de Papá Noel sosteniendo una pila de regalos",
+      caption: "Y listos para la noche 🎅",
+    },
+  ],
+};
+
+const dia25: Day = {
+  numero: 25,
+  titulo: "Feliz Navidad",
+  blocks: [
+    {
+      type: "nota",
+      title: "La última puerta",
+      body:
+        "Y ahora sí. Después de 25 días — y de bastante más también, porque esto lo venía pensando desde hace rato — se termina el famoso calendario de adviento.\n\n" +
+        "Te confieso algo: creo que lo disfruté yo tanto como vos. Amé hacerte cada una de estas puertas. Pensar qué te iba a gustar, imaginarme tu cara, esperar a que la abrieras. Sorprenderte. Hacerte reír. Hacerte jugar. Darte regalitos, y cosas que querés, y cosas que necesitás.\n\n" +
+        "En cada una de estas veinticinco puertas puse todo: todo mi ingenio, toda mi dedicación, todo mi amor. No hay ninguna que haya hecho de apuro. Ninguna.\n\n" +
+        "Y si todo esto sirvió para una sola cosa, que sea para esta: que sepas, sin ninguna duda, lo mucho que te amo.\n\n" +
+        "Gracias por ser mi casa, Tuty. Por dejarme sorprenderte. Por reírte de mis inventos.\n\n" +
+        "Te amo muchísimo, mi amor.\n\n" +
+        "Feliz Navidad. 🎄",
+      signature: "— Juampi",
+    },
+  ],
+};
+
 const dia22: Day = {
   numero: 22,
   blocks: [
@@ -797,10 +850,8 @@ export const DIAS: Day[] = [
   dia21,
   dia22,
   dia23,
-  ...Array.from({ length: 2 }, (_, i) => ({
-    numero: i + 24,
-    blocks: [{ type: "placeholder" as const }],
-  })),
+  dia24,
+  dia25,
 ];
 
 export function obtenerDia(numero: number): Day | undefined {
